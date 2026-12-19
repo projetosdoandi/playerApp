@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@color/panel"
+        android:paddingHorizontal="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="IPTV"
+            android:textColor="@color/text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/tabLive"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="24dp"
+            android:background="@drawable/bg_button"
+            android:text="Canais"
+            android:textColor="@color/text"
+            android:textAllCaps="false"
+            android:paddingHorizontal="18dp" />
+
+        <Button
+            android:id="@+id/tabMovie"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_button"
+            android:text="Filmes"
+            android:textColor="@color/text"
+            android:textAllCaps="false"
+            android:paddingHorizontal="18dp" />
+
+        <Button
+            android:id="@+id/tabSeries"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_button"
+            android:text="Séries"
+            android:textColor="@color/text"
+            android:textAllCaps="false"
+            android:paddingHorizontal="18dp" />
+
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/uinfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/muted"
+            android:textSize="12sp"
+            android:layout_marginEnd="16dp" />
+
+        <Button
+            android:id="@+id/bSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_button"
+            android:text="Trocar lista"
+            android:textColor="@color/text"
+            android:textAllCaps="false"
+            android:paddingHorizontal="16dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="280dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@color/panel"
+            android:padding="12dp">
+
+            <EditText
+                android:id="@+id/q"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input"
+                android:textColor="@color/text"
+                android:textColorHint="@color/muted"
+                android:hint="Buscar"
+                android:paddingHorizontal="12dp"
+                android:singleLine="true"
+                android:layout_marginBottom="10dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCats"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/seriesHead"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <Button
+                    android:id="@+id/bBack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_button"
+                    android:text="← Voltar"
+                    android:textColor="@color/text"
+                    android:textAllCaps="false"
+                    android:paddingHorizontal="14dp"
+                    android:layout_marginEnd="14dp" />
+
+                <TextView
+                    android:id="@+id/seriesTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="14dp" />
+
+                <Spinner
+                    android:id="@+id/seasonSpinner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="40dp"
+                android:text="Carregando…"
+                android:textColor="@color/muted"
+                android:textSize="15sp"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvItems"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:clipToPadding="false" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

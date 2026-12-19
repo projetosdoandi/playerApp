@@ -1,58 +1,80 @@
-# IPTV Player para TV (TCL)
+# IPTV Player — app Android nativo (BTV X / BTV E10 / BTV E13, TCL, boxes Android)
 
-App Android para Android TV / Google TV, controlado só com o controle remoto.
-Ele abre a interface em `app/src/main/assets/index.html` dentro de uma WebView.
+Versão 2.0: app 100% nativo (sem WebView, sem HTML). As telas, o login e o player
+são feitos com componentes do próprio Android, usando o ExoPlayer (Media3) do
+Google para o vídeo.
 
-## Antes de tudo: sua TCL aceita APK?
-- TCL com **Google TV** ou **Android TV**: aceita. Siga este guia.
-- TCL com **Roku TV**: NÃO aceita APK. Use o app do próprio Roku ou espelhe a tela do celular.
-- TCL com **Fire TV**: aceita, mas a instalação é um pouco diferente (use o app Downloader).
+## O que mudou da versão anterior (importante)
+- **Sem WebView:** a versão 1 rodava uma página web dentro do app. Essa versão
+  reescreve tudo nativo, o que resolve o problema de ficar travado em
+  "Conectando…": agora toda chamada de rede tem um limite de 15 segundos, então
+  se o servidor não responder, aparece uma mensagem de erro em vez de travar.
+- **Perfis (várias listas salvas):** a tela inicial agora mostra as listas
+  salvas. Toque em "+ Adicionar lista" para cadastrar uma nova, e toque em uma
+  lista existente para entrar direto com os dados salvos. Pressione e segure
+  sobre uma lista para Editar ou Remover.
+- **Forçar áudio estéreo (2.0):** dentro do player há um botão
+  "Áudio: Original / Áudio: Estéreo 2.0". Ative quando o som vier cortado,
+  ausente ou distorcido, por causa de um canal com áudio 5.1 que o aparelho
+  (como a BTV10) não reproduz corretamente.
 
-Para saber: a tela inicial com o logo do Google TV/Android TV indica que aceita.
+## Antes de instalar: desinstale a versão antiga
+Como o pacote (`br.com.iptvtv`) é o mesmo, mas a assinatura do APK gerado nesta
+nova compilação é diferente da anterior, a instalação por cima falha com um
+erro de "conflito de assinatura". Desinstale o app antigo antes de instalar
+este (Configurações do box/TV → Apps → IPTV Player → Desinstalar).
 
 ## Passo 1 – Gerar o APK (escolha UM caminho)
 
-### A) Pela internet, sem instalar nada (GitHub)
-1. Crie uma conta grátis em github.com e um repositório novo (privado serve).
-2. Envie todo o conteúdo desta pasta para o repositório (botão "Add file > Upload files").
-   A pasta `.github` precisa ir junto.
-3. Abra a aba **Actions**, escolha **Build APK** e clique em **Run workflow**.
-4. Em cerca de 5 minutos, abra a execução concluída e baixe o arquivo **iptv-player-apk** (é um zip com o `app-debug.apk`).
+### A) Pela internet, sem instalar nada (GitHub Actions)
+1. Envie todo o conteúdo desta pasta para o seu repositório (a pasta `.github`
+   precisa ir junto — no Explorador de Arquivos do Windows, ative "Itens
+   ocultos" em Exibir, ou no Mac aperte Cmd+Shift+ponto, para enxergá-la antes
+   de arrastar).
+2. Aba **Actions** → **Build APK** → **Run workflow** → **Run workflow**.
+3. Espere o ✅ verde (alguns minutos) e baixe **iptv-player-apk** em
+   **Artifacts**. Dentro do zip está o `app-debug.apk`.
 
 ### B) No computador, com Android Studio
-1. Instale o Android Studio (developer.android.com/studio).
-2. Abra esta pasta (File > Open) e espere o Gradle sincronizar.
-3. Menu **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-4. O arquivo fica em `app/build/outputs/apk/debug/app-debug.apk`.
+1. Abra esta pasta com **File > Open**.
+2. **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+3. O arquivo fica em `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Passo 2 – Instalar na TV
+## Passo 2 – Instalar no box/TV
+- **Pen drive:** copie o `app-debug.apk`, conecte no aparelho e abra pelo
+  gerenciador de arquivos.
+- **X-Plore (pela rede):** instale o X-Plore no box, ative o compartilhamento
+  de rede dele e envie o APK pelo endereço que ele mostra.
+- **ADB:** `adb connect IP_DO_APARELHO:5555` e depois `adb install app-debug.apk`.
 
-### Opção 1: app Downloader (mais simples, sem computador)
-1. Na TV, instale o app **Downloader** (loja de apps).
-2. Em Configurações > Privacidade (ou Segurança) > **Apps de fontes desconhecidas**, permita o Downloader.
-3. Coloque o `app-debug.apk` num link (Google Drive/Dropbox com link direto) e digite o link no Downloader.
-4. Instale quando solicitado.
+Permita "instalar de fontes desconhecidas" quando o sistema pedir.
 
-### Opção 2: pen drive
-1. Copie o APK para um pen drive e ligue na TV.
-2. Instale um gerenciador de arquivos (ex.: File Commander ou X-plore) e permita "fontes desconhecidas" para ele.
-3. Abra o APK pelo gerenciador e instale.
+## Como usar
+1. Abra o app **IPTV Player**. Na primeira vez, toque em **+ Adicionar lista**.
+2. Preencha um nome (para identificar depois), a URL do servidor (ex.:
+   `http://maxplayer.top`), o usuário e a senha. Toque em **Salvar e entrar**.
+3. Use as abas **Canais / Filmes / Séries**, as categorias à esquerda e a
+   busca para encontrar o que quiser.
+4. Dentro do player: **Anterior/Próximo** troca de canal ou episódio,
+   **−10s/+10s** ajustam a posição, e o botão redondo pausa/retoma.
+   No controle remoto: cima/baixo trocam de canal quando os controles estão
+   escondidos; esquerda/direita pulam 10s; Voltar fecha o player.
+5. Se o som vier errado (sem áudio, cortado ou distorcido), abra os controles
+   do player e toque em **Áudio: Original** para mudar para
+   **Áudio: Estéreo 2.0**. Essa escolha fica salva para as próximas vezes.
+6. Se um vídeo não tocar (formato não suportado), toque em **Player externo**
+   para abrir no VLC, MX Player ou no player do próprio aparelho.
 
-### Opção 3: ADB pela rede (computador)
-1. Na TV: Configurações > Sistema > Sobre > clique 7 vezes em "Versão do build" para liberar Opções do desenvolvedor.
-2. Em Opções do desenvolvedor, ative **Depuração USB / Depuração de rede**.
-3. No computador: `adb connect IP_DA_TV:5555` e depois `adb install app-debug.apk`.
+## Perfis — várias listas
+- Toque em uma lista salva para entrar com ela.
+- Pressione e segure sobre uma lista para **Editar** (corrigir usuário/senha)
+  ou **Remover**.
+- Use **Trocar lista**, no topo da tela de navegação, para voltar à lista de
+  perfis sem precisar digitar tudo de novo.
 
-O app aparece na tela inicial como **IPTV Player**.
-
-## Controle remoto
-- Setas: navegar. OK: selecionar.
-- Dentro do player: cima/baixo troca de canal; esquerda/direita pula 10s em filmes e episódios; OK pausa e mostra os controles.
-- Voltar: fecha o player, depois volta da série para a lista.
-- Teclas de mídia e CH+/CH- do controle também funcionam.
-- Digitar a URL, usuário e senha usa o teclado na tela da TV. Os dados ficam salvos, e nas próximas vezes o app entra sozinho.
-
-## Se algo não funcionar
-- Tela branca ou vídeo não toca: atualize **Android System WebView** e **Google Chrome** na loja de apps da TV.
-- Canal não abre: o servidor precisa liberar saída em HLS (.m3u8).
-- Filmes em MKV podem não tocar em algumas TVs.
+## Se o build do GitHub Actions falhar
+Esta versão usa bibliotecas novas (Media3/ExoPlayer) que a versão anterior não
+usava. Se aparecer um erro vermelho na aba Actions, copie o texto do passo
+marcado e me envie — como o pipeline de build já está funcionando (Gradle,
+Java, SDK padrão do runner), qualquer erro novo tende a ser pontual, só no
+código Java, e fácil de ajustar.
